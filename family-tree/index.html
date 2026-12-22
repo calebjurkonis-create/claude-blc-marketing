@@ -98,9 +98,9 @@ aside h3{font:600 14px/1.3 Inter,sans-serif;color:var(--soft);margin-top:16px}
 <p>A Lithuanian coal miner in Illinois and German Lutheran families in Wisconsin, joined when a Navy aviator married a girl from Manawa.</p>
 <div class="stats">
 <div><b>6</b><span>generations, Caleb to 1829</span></div>
-<div><b>18</b><span>direct ancestors found</span></div>
+<div><b>19</b><span>direct ancestors found</span></div>
 <div><b>2</b><span>homelands: Lithuania and Germany</span></div>
-<div><b>14</b><span>records cited</span></div>
+<div><b>17</b><span>records cited</span></div>
 </div>
 </div></header>
 
@@ -143,10 +143,10 @@ aside h3{font:600 14px/1.3 Inter,sans-serif;color:var(--soft);margin-top:16px}
 <h2>Where to dig next</h2>
 <ul>
 <li><b>Paul's village in Lithuania.</b> His naturalization papers or ship list would name it. Kaze's Social Security application (form SS-5, requestable from SSA) should name her parents.</li>
-<li><b>The Iowa marriage.</b> Paul and Kaze both appear in Iowa marriage records. The county and date would show where they lived before Springfield.</li>
+<li><b>Paul's ship.</b> A "Pawel Jurkanis," born about 1869 to 1879, sailed from Hamburg to New York. Opening the full list (FamilySearch or Ancestry) would show his age, village and year.</li>
 <li><b>Albinas in the Navy.</b> His service file (National Personnel Records Center) would have flight training, units and the Korean War years.</li>
 <li><b>The Wege hometown in Germany.</b> Trinity Lutheran church books in Bear Creek, Wisconsin, often name the German parish of first-generation members.</li>
-<li><b>Kaze's birth year.</b> Her grave says 1873; her obituary (age 84) and the 1930 census point to about 1886.</li>
+<li><b>Kaze's mother.</b> Kaze's Texas death certificate names her parents. Her father's name shows in the free index; her mother's needs the full image.</li>
 </ul>
 </div>
 </div></section>
@@ -178,27 +178,31 @@ c50:{t:'1950 census, Albinas in Milwaukee (Ancestry)',u:'https://www.ancestry.co
 ww1:{t:'WWI draft card, Povilas Jurkones (Ancestry)',u:'https://www.ancestry.com/discoveryui-content/view/584096:6482'},
 ww2:{t:'WWII draft card, Albin K. Jurkonis (Ancestry)',u:'https://www.ancestry.com/discoveryui-content/view/39683699:2238'},
 wim:{t:'Wisconsin marriage index, Waupaca County (Ancestry)',u:'https://www.ancestry.com/discoveryui-content/view/93066535:61484'},
-iam:{t:'Iowa marriage records index (Ancestry)',u:'https://www.ancestry.com/discoveryui-content/view/1054167503:61378'}
+iam:{t:'Iowa marriage record, Vitrius P. Jurkonis and Marian E. Nygren (Ancestry)',u:'https://www.ancestry.com/discoveryui-content/view/4167503:8823'},
+txd:{t:'Texas death certificate, Kaze Marie Jurkonis, 1970 (Ancestry)',u:'https://www.ancestry.com/discoveryui-content/view/166564:2272'},
+nav:{t:'Navy officer registers, Albinas K. Jurkonis (Ancestry)',u:'https://www.ancestry.com/discoveryui-content/view/10541416:60656'},
+mus:{t:'WWII Navy muster rolls, Albinas K. Jurkonis (Ancestry)',u:'https://www.ancestry.com/discoveryui-content/view/121043331:1143'},
+hpl:{t:'Hamburg passenger list, Pawel Jurkanis (Ancestry)',u:'https://www.ancestry.com/discoveryui-content/view/2264543:1068'}
 };
 // a = Ahnentafel number with Dad as 1. side: j = Jurkonis, w = Wege
 const P={
 1:{n:'Paul Michael Jurkonis',s:'Your dad',life:'Born 1958, Texas',c:'proven',side:'j',
  b:['Son of Albinas and Mildred Jurkonis; named in his father\'s 2010 obituary.','Sister: Aldonna (Jurkonis) Kroeker.'],src:['leg']},
 2:{n:'Albinas Keistutis Jurkonis',s:'Grandfather',life:'21 Jul 1922, Springfield, Illinois – 24 Nov 2010, Nacogdoches, Texas',c:'proven',side:'j',
- b:['Born in Springfield to Lithuanian immigrants; "Albin" in the 1930 census at age 7.','His middle name is the Lithuanian name Kęstutis, after a 14th-century Grand Duke of Lithuania.','Registered for the WWII draft in Springfield. By November 1943 he was in the Navy at Pensacola, Florida.','U.S. Navy aviator in World War II and the Korean War.','Living in Milwaukee with Mildred in the 1950 census. Later moved to Houston, then retired to Nacogdoches.','Retired industrial engineer. Funeral at Redeemer Lutheran Church, Nacogdoches.'],
- sib:[{n:'Vitious "Vito" Jurkonis',l:'28 Oct 1912 – Dec 1973; Milwaukee, later Villa Park, Illinois'},{n:'Aldona Jurkonis',l:'17 Jun 1916 – 25 Oct 1918, died aged 2'}],
- src:['leg','af','c30','ww2','c50','pj']},
+ b:['Born in Springfield to Lithuanian immigrants; "Albin" in the 1930 census at age 7.','His middle name is the Lithuanian name Kęstutis, after a 14th-century Grand Duke of Lithuania.','Registered for the WWII draft in Springfield. By November 1943 he was in the Navy at Pensacola, Florida.','U.S. Navy aviator in World War II and the Korean War. He appears in the Navy\'s officer registers and in muster rolls from WWII through the 1950s.','Living in Milwaukee with Mildred in the 1950 census. Later moved to Houston, then retired to Nacogdoches.','Retired industrial engineer. Funeral at Redeemer Lutheran Church, Nacogdoches.'],
+ sib:[{n:'Vitious "Vito" Jurkonis',l:'28 Oct 1912 – Dec 1973; married Marian E. Nygren in Iowa; Milwaukee, later Villa Park, Illinois'},{n:'Aldona Jurkonis',l:'17 Jun 1916 – 25 Oct 1918, died aged 2'}],
+ src:['leg','af','c30','ww2','nav','mus','c50','pj']},
 3:{n:'Mildred A. (Wege) Jurkonis',s:'Grandmother',life:'20 Jan 1924, Waupaca County, Wisconsin – 17 Nov 2008, Nacogdoches, Texas',c:'proven',side:'w',
  b:['The "Wiggy" name is Wege. Eldest child of Oscar and Ardella Wege, raised near Manawa, Wisconsin.','In the 1940 census she is 16, living in Manawa with her parents and three younger siblings.','Married Albinas in Waupaca County, Wisconsin.','Her brother Bert\'s 2019 obituary lists her as "Mildred Jurkonis".'],
  sib:[{n:'Hildegard (Wege) Mittelstadt',l:'born about 1926'},{n:'Kenneth Oscar Wege',l:'1927 – 2013'},{n:'Hilbert "Bert" Wege',l:'14 Aug 1932, Manawa – 10 Apr 2019, Hayward, Wisconsin. Air Force, then an airline flight dispatcher'}],
  src:['af','c40','wim','hw']},
 4:{n:'Paul (Povilas) Jurkonis',s:'Great-grandfather',life:'About 1874, Lithuania – 18 Nov 1943, Springfield, Illinois',c:'proven',side:'j',
- b:['Born in Lithuania; Povilas is the Lithuanian form of Paul. That is the name on his 1917 WWI draft card.','Coal miner and member of the Progressive Mine Workers of America, the union Illinois miners formed in 1932.','Lived in Springfield 27 years, last at 924 North Fifth Street.','Services were run by the Lithuanian Workers Alliance. He is buried in Roselawn Memorial Park, Springfield.','Brothers: Adam Jurkonis of Springfield and Thomas Jurkonis of Youngstown, Ohio.'],
+ b:['Born in Lithuania; Povilas is the Lithuanian form of Paul. That is the name on his 1917 WWI draft card.','Coal miner and member of the Progressive Mine Workers of America, the union Illinois miners formed in 1932.','Lived in Springfield 27 years, last at 924 North Fifth Street.','Services were run by the Lithuanian Workers Alliance. He is buried in Roselawn Memorial Park, Springfield.','Brothers: Adam Jurkonis of Springfield and Thomas Jurkonis of Youngstown, Ohio.','Possible arrival: a "Pawel Jurkanis," born about 1869–1879, sailed Hamburg to New York via Southampton and Cherbourg. Not yet confirmed as him.'],
  sib:[{n:'Thomas Jurkonis',l:'1864, Lithuania – 16 Feb 1944, Youngstown, Ohio'},{n:'Adam Jurkonis',l:'1865, Lithuania – 28 Aug 1952, Springfield. Coal mining family in Menard County, 1910–1920'}],
- src:['pj','ww1','c30','aj','tj']},
-5:{n:'Kaze Marie (Mikelonis) Jurkonis',s:'Great-grandmother',life:'About 1886 – 22 Sep 1970, Houston, Texas',c:'proven',side:'j',
- b:['Maiden name Mikelonis, from her son Albinas\'s obituary.','Her draft-card nickname was "Hazie". The Illinois death index spells her "Yaze Mary".','Member of the Association of Lithuanian Workers.','Living in Milwaukee in the 1950 census, as was Albinas. Died in a Houston nursing home at 84 and was buried beside Paul in Springfield.','She and Paul both appear in Iowa marriage records, so they likely married in Iowa before moving to Springfield around 1916.'],
- src:['kj','leg','c30','iam']},
+ src:['pj','ww1','c30','aj','tj','hpl']},
+5:{n:'Kaze Marie (Mikelonis) Jurkonis',s:'Great-grandmother',life:'1886, Lithuania – 22 Sep 1970, Houston, Texas',c:'proven',side:'j',
+ b:['Born in Lithuania in 1886, daughter of Anthony Mikelonis, per her Texas death certificate. That settles her birth year; her gravestone\'s 1873 is wrong.','Her draft-card nickname was "Hazie". The Illinois death index spells her "Yaze Mary".','Member of the Association of Lithuanian Workers.','Living in Milwaukee in the 1950 census, as was Albinas. Died in a Houston nursing home at 84 and was buried beside Paul in Springfield.','She is named as mother on her son Vito\'s Iowa marriage record.'],
+ src:['txd','kj','leg','c30','iam']},
 6:{n:'Oscar Albert Wege',s:'Great-grandfather',life:'16 Nov 1893, Union, Waupaca County, Wisconsin – 29 Oct 1950',c:'proven',side:'w',
  b:['Marked as a military veteran on his memorial.','Married Ardella Fietzer in 1922.','Living in Manawa with Ardella and four children in 1940.','Buried at Union Cemetery, Symco, Wisconsin.'],
  sib:[{n:'Hugo K. Wege',l:'1892 – 1972'},{n:'Paul Wege',l:'1896 – 1980'},{n:'Minnie A. (Wege) Klingert Stapel',l:'1899 – 1990'}],
@@ -207,7 +211,7 @@ const P={
  b:['Born in the town of Union, Waupaca County.','Married Oscar Wege in 1922; widowed in 1950. Lived another 44 years.'],
  sib:[{n:'Herbert Gottlieb Fietzer',l:'1913 – 1991'}],src:['aw','hw','c40']},
 8:{n:'— Jurkonis',s:'2× great-grandfather',life:'Lithuania',c:'likely',side:'j',b:['Paul\'s father, recorded only as "Jurkonis, born Lithuania" on Paul\'s 1943 death record. First name not yet found.'],src:['pj']},
-10:{n:'— Mikelonis',s:'2× great-grandfather',life:'Lithuania, likely',c:'likely',side:'j',b:['Kaze\'s father. Only the surname is known so far.'],src:['leg']},
+10:{n:'Anthony Mikelonis',s:'2× great-grandfather',life:'Lithuania',c:'proven',side:'j',b:['Kaze\'s father, named on her 1970 Texas death certificate.','Probably never came to America; no U.S. record of him found yet.'],src:['txd']},
 12:{n:'William Carl Wege',s:'2× great-grandfather',life:'1852, Germany – 1918',c:'proven',side:'w',
  b:['Born in Germany. Married Pauline Schoen in 1889.','Buried at Trinity Lutheran Cemetery, Bear Creek, Wisconsin.'],src:['ww']},
 13:{n:'Pauline (Schoen) Wege',s:'2× great-grandmother',life:'1859 – 1933',c:'proven',side:'w',
@@ -276,7 +280,7 @@ const T=[
 [1864,'j','Thomas Jurkonis, Paul\'s older brother, is born in Lithuania.'],
 [1873,'w','Emil Feitzer is born in Germany, 30 August.'],
 [1874,'j','About now, Paul (Povilas) Jurkonis is born in Lithuania.'],
-[1886,'j','About now, Kaze Mikelonis is born.'],
+[1886,'j','Kaze Mikelonis is born in Lithuania, daughter of Anthony Mikelonis.'],
 [1889,'w','William Carl Wege marries Pauline Schoen.'],
 [1893,'w','Oscar Albert Wege is born in Union, Waupaca County, 16 November.'],
 [1901,'w','Emil Feitzer marries Albertena Preuss.'],
@@ -309,7 +313,7 @@ tlf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 const L=[
 {id:'lt',m:'eu',n:'Lithuania',lat:55.2,lon:23.9,s:'j',e:['Paul, Adam and Thomas Jurkonis born here, 1860s–1870s','Village not yet found']},
 {id:'de',m:'eu',n:'Germany',lat:52.6,lon:14.5,s:'w',e:['William Carl Wege (1852) and Emil Feitzer (1873) born here','Exact towns not yet found']},
-{id:'ia',m:'us',n:'Iowa',lat:41.9,lon:-93.4,s:'j',e:['Paul and Kaze appear in Iowa marriage records, likely before 1916']},
+{id:'ia',m:'us',n:'Iowa',lat:41.9,lon:-93.4,s:'j',e:['Vito Jurkonis married Marian E. Nygren here; Paul and Kaze named as his parents']},
 {id:'sp',m:'us',n:'Springfield, Illinois',lat:39.8,lon:-89.65,s:'j',e:['Paul mined coal here about 27 years','Aldona born 1916, Albinas born 1922','Paul buried at Roselawn, 1943; Kaze beside him, 1970','Aldona buried at Oak Ridge Cemetery, also Lincoln\'s resting place']},
 {id:'yo',m:'us',n:'Youngstown, Ohio',lat:41.1,lon:-80.65,s:'j',e:['Great-great-uncle Thomas Jurkonis died here, 1944']},
 {id:'mn',m:'us',n:'Manawa and Symco, Wisconsin',lat:44.47,lon:-88.92,s:'w',e:['Wege, Schoen, Fietzer and Preuss farms in Waupaca County','Oscar and Ardella born in the town of Union','Mildred grew up in Manawa','Four generations buried at Union Cemetery, Symco, and Trinity Lutheran, Bear Creek']},
@@ -324,7 +328,7 @@ let pSel='sp';
 function drawMaps(){for(const[id,b,m]of[['mapUS',US,'us'],['mapEU',EU,'eu']]){let h='';
  for(let lo=Math.ceil(b.x0/5)*5;lo<=b.x1;lo+=5){const x=proj(b,{lon:lo,lat:b.y0})[0];h+=`<line x1="${x}" x2="${x}" y1="0" y2="${b.h}" stroke="var(--line)"/>`}
  for(let la=Math.ceil(b.y1/5)*5;la<=b.y0;la+=5){const y=proj(b,{lon:b.x0,lat:la})[1];h+=`<line y1="${y}" y2="${y}" x1="0" x2="${b.w}" stroke="var(--line)"/>`}
- if(m==='us'){const route=['ia','sp','pn','mk','hu','na'].map(k=>proj(b,L.find(l=>l.id===k)));h+=`<polyline points="${route.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 5"/>`;
+ if(m==='us'){const route=['sp','pn','mk','hu','na'].map(k=>proj(b,L.find(l=>l.id===k)));h+=`<polyline points="${route.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 5"/>`;
   const[a,c]=[proj(b,L.find(l=>l.id==='mn')),proj(b,L.find(l=>l.id==='mk'))];h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="var(--pine)" stroke-width="2" stroke-dasharray="6 5"/>`}
  for(const l of L.filter(l=>l.m===m)){const[x,y]=proj(b,l),right=x<b.w*.62;
   h+=`<circle data-p="${l.id}" cx="${x}" cy="${y}" r="${pSel===l.id?11:8}" fill="var(--${l.s==='j'?'amber':'pine'})" stroke="var(--bg)" stroke-width="3"><title>${esc(l.n)}</title></circle>
@@ -336,7 +340,7 @@ document.querySelector('.maps').addEventListener('click',e=>{const c=e.target.cl
 // ---- story
 const ST=[
 ['Chapter 1','Two homelands',['The family runs back along two separate roads. One starts in Lithuania, then part of the Russian Empire, where Paul Jurkonis and his brothers Adam and Thomas were born in the 1860s and 1870s. In Lithuanian, Paul was Povilas.','The other starts in Germany. By the late 1800s the Wege, Schoen, Feitzer and Preuss families had all landed in the same corner of Waupaca County, Wisconsin, around the town of Union and the village of Symco, near Manawa. They settled close together, married into each other\'s families and buried their dead in the Lutheran cemeteries there. Gottlieb Schoen, born in 1829, is the oldest ancestor found so far.']],
-['Chapter 2','The miner from Lithuania',['Paul and his brothers followed the coal. By 1910 Adam was raising his family in Menard County, coal country just north of Springfield; Thomas settled in Youngstown, Ohio. Paul and Kaze Mikelonis appear in Iowa marriage records, and by about 1916 they were in Springfield, where Paul worked as a coal miner.','He was a union man, a member of the Progressive Mine Workers, the union Illinois miners started in 1932. When he died in 1943 the Lithuanian Workers Alliance ran his services, and he was buried in Roselawn Memorial Park rather than the Catholic cemetery where his brother Adam lies.','Their daughter Aldona was born in June 1916 and died at two in October 1918, the deadliest month of the flu pandemic. Her record gives no cause. She is buried in Oak Ridge Cemetery, the same cemetery as Abraham Lincoln.']],
+['Chapter 2','The miner from Lithuania',['Paul and his brothers followed the coal. By 1910 Adam was raising his family in Menard County, coal country just north of Springfield; Thomas settled in Youngstown, Ohio. Paul married Kaze Mikelonis, daughter of Anthony Mikelonis, and by about 1916 they were in Springfield, where Paul worked as a coal miner.','He was a union man, a member of the Progressive Mine Workers, the union Illinois miners started in 1932. When he died in 1943 the Lithuanian Workers Alliance ran his services, and he was buried in Roselawn Memorial Park rather than the Catholic cemetery where his brother Adam lies.','Their daughter Aldona was born in June 1916 and died at two in October 1918, the deadliest month of the flu pandemic. Her record gives no cause. She is buried in Oak Ridge Cemetery, the same cemetery as Abraham Lincoln.']],
 ['Chapter 3','The aviator and the girl from Manawa',['Albinas, the youngest, was born in Springfield in 1922 and carried the middle name Keistutis, the Lithuanian Kęstutis, a 14th-century Grand Duke. When his father died in November 1943, Albin was already in the Navy at Pensacola, where the Navy trained its pilots. He flew as a naval aviator through World War II and again in Korea.','Up in Manawa, Mildred Wege was the oldest of four in a German Lutheran family. Her little brother Bert grew up wanting to fly too; he joined the Air Force hoping to be a pilot and spent his career as an airline flight dispatcher.','Albinas and Mildred married in Waupaca County, Wisconsin, and by the 1950 census they were living in Milwaukee, where his brother Vito had lived since at least 1943 and his mother Kaze was also living.']],
 ['Chapter 4','Texas',['The family went south. Paul Michael was born in Texas in 1958, and Kaze spent her last years in Houston, dying there in 1970 before being carried home to lie beside Paul in Springfield. Albinas worked as an industrial engineer and later retired to Nacogdoches with Mildred.','Mildred died in 2008 and Albinas in 2010, at 88. His funeral was at Redeemer Lutheran Church, the faith of Mildred\'s Wisconsin family.']]];
 document.getElementById('st').innerHTML=ST.map(([c,t,ps])=>`<p class="ch">${c}</p><h2>${t}</h2>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}`).join('').replace('<p class="ch">','<p class="ch" style="margin-top:0">');
@@ -345,6 +349,9 @@ document.getElementById('st').innerHTML=ST.map(([c,t,ps])=>`<p class="ch">${c}</
 const D=[
 ['Albinas Jurkonis obituary','Nacogdoches, Texas, 2010','Born July 21, 1922, in Springfield, Ill., to Paulus Jurkonis and Kaze Mikelonis Jurkonis… U.S. Navy veteran, serving as an aviator during World War II and the Korean Conflict.','leg'],
 ['Paul Jurkonis obituary','Daily Illinois State Journal, 19 Nov 1943','He was born in Lithuania and was a member of the Progressive Mine Workers of America. Surviving are his wife, Kaze… two sons, Vito, Milwaukee; Albin, navy, Pensacola, Fla.','pj'],
+['Kaze Jurkonis death certificate','Harris County, Texas, 1970','Kaze Marie Jurkonis. Born 1886, Lithuania. Father: Anthony Mikelonis.','txd'],
+['Vito Jurkonis marriage record','Iowa','Vitrius P. Jurkonis and Marian E. Nygren. His parents: Paul Jurkonis and Kaze.','iam'],
+['Navy officer registers','U.S. Navy','Albinas K. Jurkonis, listed in several years of officer registers and muster rolls.','nav'],
 ['Kaze M. Jurkonis obituary','Daily Illinois State Journal, 24 Sep 1970','Mrs. Kaze M. Jurkonis, 84, of Houston, Tex., formerly of Springfield… a member of the Association of Lithuania Workers.','kj'],
 ['Hilbert Wege obituary','DrydenWire, April 2019','Born August 14, 1932 in Manawa, WI the son of Oscar and Ardella (Feitzer) Wege… preceded in death by… two sisters, Mildred Jurkonis and Hildegard Mittelstadt.','hw'],
 ['WWI draft registration','Springfield, Illinois, 1917–1918','Povilas Jurkones, Sangamon County. Relative: Hazie.','ww1'],
