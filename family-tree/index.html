@@ -46,6 +46,7 @@ section[data-view]{display:none}section[data-view].on{display:block}
 #fan text.u{fill:var(--soft)}
 .kids{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
 .chip{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;background:var(--card)}
+.chip.kid{background:var(--bg)}.kids .sep{width:18px}.note{text-align:center;color:var(--soft);font-size:13px;margin:6px 0 0}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-top:12px;justify-content:center}
 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 aside{background:var(--card);border-radius:14px;padding:22px}
@@ -112,7 +113,11 @@ aside h3{font:600 14px/1.3 Inter,sans-serif;color:var(--soft);margin-top:16px}
 <section data-view="tree" class="band"><div class="wrap tree">
 <div>
 <div class="fanbox"><svg id="fan" viewBox="0 0 1000 545" role="img" aria-label="Fan chart of ancestors of Paul Michael Jurkonis"></svg></div>
-<div class="kids"><span class="chip">Caleb Joshua Jurkonis, b. 1999</span><span class="chip">Paul Michael Jurkonis II, b. 1985</span></div>
+<div class="fam">
+<div class="kids"><span class="chip"><b>Caleb Joshua Jurkonis</b> &amp; Emerson</span><span class="chip"><b>Paul Michael Jurkonis II</b> &amp; Rachelle</span></div>
+<div class="kids"><span class="chip kid">Lincoln</span><span class="chip kid">Theodore</span><span class="chip kid">Ralph</span><span class="sep"></span><span class="chip kid">Harlan</span><span class="chip kid">Millie</span></div>
+<p class="note">Caleb's kids, then Paul's twins. Living family shown by name only.</p>
+</div>
 <div class="key"><span><i style="background:var(--jur)"></i>Jurkonis side</span><span><i style="background:var(--weg)"></i>Wege side</span><span><i style="border:1.5px dashed var(--soft)"></i>Not found yet</span></div>
 </div>
 <aside id="card" aria-live="polite"></aside>
@@ -242,7 +247,7 @@ let sel=2;
 const pt=(r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];
 function arc(r1,r2,a1,a2){const[p1x,p1y]=pt(r2,a1),[p2x,p2y]=pt(r2,a2),[p3x,p3y]=pt(r1,a2),[p4x,p4y]=pt(r1,a1),l=(a1-a2)>180?1:0;
  return `M${p1x},${p1y}A${r2},${r2} 0 ${l} 1 ${p2x},${p2y}L${p3x},${p3y}A${r1},${r1} 0 ${l} 0 ${p4x},${p4y}Z`}
-function short(p,g){if(!p)return['Not found',''];const mm=/mother/.test(p.s)&&p.n.match(/^(\S+).*\((.+?)\)/);const n=mm?mm[1]+' '+mm[2]:p.n.replace(/"[^"]*"\s*/,'');const w=n.split(' ');
+function short(p,g){if(!p)return['Not found',''];const mm=/mother/.test(p.s)&&p.n.match(/^(\S+).*\((.+?)\)/);const n=mm?mm[1]+' '+mm[2]:p.n.replace(/\s*\(.*?\)/,'').replace(/"[^"]*"\s*/,'');const w=n.split(' ');
  const last=w[w.length-1],first=w[0]==='—'?'':w[0];const yrs=(p.life.match(/\d{4}/g)||[]);
  return [g>=3?(first?first+' '+last:last):n.replace(/ (Keistutis|Albert|Helena|Michael|Marie|A\.|Carl)\b/,''),yrs.length?yrs[0]+(yrs[1]?'–'+yrs[1]:''):''];}
 function drawFan(){let h='';
