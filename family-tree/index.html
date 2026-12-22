@@ -7,7 +7,7 @@
 <meta name="claude:search" content="An interactive family tree for the Jurkonis family and its Wege side, drawn as a half-circle fan chart of ancestors. Tap any person to read their story and the records behind it, then browse a timeline, a map of where the family lived, a short family history in chapters, and the source documents. Looks like a genealogy app with green and amber colours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1814);--ink:light-dark(#17211c,#e8efe9);--soft:light-dark(#5b6b63,#9fb2a8);
@@ -91,6 +91,40 @@ aside h3{font:600 14px/1.3 Inter,sans-serif;color:var(--soft);margin-top:16px}
 .next{background:var(--pineF);color:#f1f6f2;border-radius:14px;padding:22px;margin-top:28px}
 .next h2{font-size:28px;color:#fff}.next li{margin:.5em 0}.next b{color:#f6c75c}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- branches: old paper register */
+.brbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.brbar button{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
+.brbar span{font-size:13px;color:var(--muted)}
+.paper{position:relative;overflow:auto;height:min(78vh,900px);border-radius:6px;cursor:grab;touch-action:none;
+ background-color:#eadbb8;
+ background-image:radial-gradient(ellipse at center,rgba(255,248,225,.55) 0%,rgba(255,248,225,0) 55%,rgba(110,70,25,.38) 100%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .1 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23m)'/%3E%3C/svg%3E");
+ box-shadow:inset 0 0 60px rgba(90,55,15,.45),0 2px 10px rgba(0,0,0,.18)}
+.paper.drag{cursor:grabbing}
+#brIn{position:relative;transform-origin:0 0}
+#brIn svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.brT{position:absolute;text-align:center;color:#3a2614;font-family:'IM Fell English SC',Georgia,serif}
+.brT b{display:block;font-weight:400;font-size:46px;letter-spacing:.04em}
+.brT i{display:block;font-family:'IM Fell English',Georgia,serif;font-size:19px;margin-top:2px}
+.brG{position:absolute;font-family:'IM Fell English SC',Georgia,serif;font-size:17px;color:rgba(58,38,20,.55);letter-spacing:.08em}
+.fb{position:absolute;box-sizing:border-box;padding:12px 12px 10px;color:#2e1d0e;font-family:'IM Fell English',Georgia,serif;
+ border:1.5px solid rgba(70,42,16,.7);outline:1px solid rgba(70,42,16,.35);outline-offset:3px;background:rgba(255,249,230,.28);border-radius:2px}
+.fb .hd{text-align:center;border-bottom:1px solid rgba(70,42,16,.45);padding-bottom:7px;margin-bottom:8px}
+.fb .hd b{font-weight:400;font-size:20px;display:block;line-height:1.15}
+.fb .hd em{font-size:14px;color:#5a3c20}
+.fb .hd small{display:block;font-style:italic;font-size:14px;color:#6b4a28;margin-top:3px}
+.fb .ks{display:grid;gap:8px 10px}
+.kc{font-size:15px;line-height:1.2;padding:4px 6px 5px;border-left:2px solid rgba(70,42,16,.3)}
+.kc b{font-weight:400;font-size:16px;display:block}
+.kc .y{font-size:13px;color:#6b4a28}
+.kc .sp{font-style:italic;font-size:13px;color:#4a3018;display:block}
+.kc ul{margin:3px 0 0;padding:0 0 0 12px;font-size:13px;color:#4a3018;list-style:none}
+.kc li:before{content:'– '}
+.kc.dl{border-left:3px solid #9b2d1c;background:rgba(155,45,28,.08)}
+.kc.dl b{color:#7a1e10}
+.kc.you{border-left-color:#9b2d1c}
+.brnote{font-size:13px;color:var(--muted);margin:10px 0 0;max-width:70ch}
 </style>
 </head>
 <body>
@@ -98,21 +132,21 @@ aside h3{font:600 14px/1.3 Inter,sans-serif;color:var(--soft);margin-top:16px}
 <h1>The Jurkonis family</h1>
 <p>A Lithuanian coal miner in Illinois and German Lutheran families in Wisconsin, joined when a Navy aviator married a girl from Manawa.</p>
 <div class="stats">
-<div><b>6</b><span>generations, Caleb to 1829</span></div>
-<div><b>19</b><span>direct ancestors found</span></div>
-<div><b>2</b><span>homelands: Lithuania and Germany</span></div>
-<div><b>17</b><span>records cited</span></div>
+<div><b>8</b><span>generations, Caleb to 1785</span></div>
+<div><b>28</b><span>direct ancestors found</span></div>
+<div><b>2</b><span>homelands: Lithuania and Prussia</span></div>
+<div><b>24</b><span>records cited</span></div>
 </div>
 </div></header>
 
 <nav aria-label="Views"><div class="wrap">
-<a href="#tree">Tree</a><a href="#timeline">Timeline</a><a href="#places">Places</a><a href="#story">Story</a><a href="#sources">Sources</a>
+<a href="#tree">Tree</a><a href="#branches">Branches</a><a href="#timeline">Timeline</a><a href="#places">Places</a><a href="#story">Story</a><a href="#sources">Sources</a>
 </div></nav>
 
 <main>
 <section data-view="tree" class="band"><div class="wrap tree">
 <div>
-<div class="fanbox"><svg id="fan" viewBox="0 0 1000 545" role="img" aria-label="Fan chart of ancestors of Paul Michael Jurkonis"></svg></div>
+<div class="fanbox"><svg id="fan" viewBox="0 0 1000 495" role="img" aria-label="Fan chart of ancestors of Paul Michael Jurkonis"></svg></div>
 <div class="fam">
 <div class="kids"><span class="chip"><b>Caleb Joshua Jurkonis</b> &amp; Emerson</span><span class="chip"><b>Paul Michael Jurkonis II</b> &amp; Rachelle</span></div>
 <div class="kids"><span class="chip kid">Lincoln</span><span class="chip kid">Theodore</span><span class="chip kid">Ralph</span><span class="sep"></span><span class="chip kid">Harlan</span><span class="chip kid">Millie</span></div>
@@ -121,6 +155,14 @@ aside h3{font:600 14px/1.3 Inter,sans-serif;color:var(--soft);margin-top:16px}
 <div class="key"><span><i style="background:var(--jur)"></i>Jurkonis side</span><span><i style="background:var(--weg)"></i>Wege side</span><span><i style="border:1.5px dashed var(--soft)"></i>Not found yet</span></div>
 </div>
 <aside id="card" aria-live="polite"></aside>
+</div></section>
+
+<section data-view="branches" class="band"><div class="wrap">
+<h2>Every branch</h2>
+<p class="lede">Brothers, sisters and cousins on every line found so far. The red line is your direct line. Drag to move around; zoom with the buttons.</p>
+<div class="brbar"><button type="button" id="brMinus" aria-label="Zoom out">−</button><button type="button" id="brPlus" aria-label="Zoom in">+</button><button type="button" id="brFit">Fit whole tree</button><span id="brCount"></span></div>
+<div class="paper" id="paper"><div id="brIn"></div></div>
+<p class="brnote">From records and the FamilySearch Family Tree, which other researchers keep. Living family is shown by first name only. Branches stop where no record has been found yet.</p>
 </div></section>
 
 <section data-view="timeline" class="band"><div class="wrap">
@@ -187,6 +229,12 @@ iam:{t:'Iowa marriage record, Vitrius P. Jurkonis and Marian E. Nygren (Ancestry
 txd:{t:'Texas death certificate, Kaze Marie Jurkonis, 1970 (Ancestry)',u:'https://www.ancestry.com/discoveryui-content/view/166564:2272'},
 nav:{t:'Navy officer registers, Albinas K. Jurkonis (Ancestry)',u:'https://www.ancestry.com/discoveryui-content/view/10541416:60656'},
 mus:{t:'WWII Navy muster rolls, Albinas K. Jurkonis (Ancestry)',u:'https://www.ancestry.com/discoveryui-content/view/121043331:1143'},
+fsk:{t:'Texas deaths 1890–1977, Kaze Marie Jurkonis (FamilySearch)',u:'https://www.familysearch.org/search/record/results?q.givenName=Kaze%20Marie&q.surname=Jurkonis'},
+fsm:{t:'Philadelphia marriage, Pawel Jurkonis and Kazimera Mikelionis, 1911 (FamilySearch)',u:'https://www.familysearch.org/ark:/61903/1:1:Q299-WBDZ'},
+fsn:{t:'Illinois naturalization, Paul Jukonis, 1938 (FamilySearch)',u:'https://www.familysearch.org/ark:/61903/1:1:XMC8-6S51'},
+fsw:{t:'Wisconsin marriage, Wilhelm Carl Wege and Pauline Schoen, 1889 (FamilySearch)',u:'https://www.familysearch.org/ark:/61903/1:1:XR23-V3Z'},
+fsj:{t:'FamilySearch Family Tree, Jurkonis and Mikelionis lines',u:'https://www.familysearch.org/tree/person/details/GHYB-WN4'},
+fst:{t:'FamilySearch Family Tree, Wege, Schoen, Fietzer and Preuss lines',u:'https://www.familysearch.org/tree/person/details/9WV3-7DV'},
 hpl:{t:'Hamburg passenger list, Pawel Jurkanis (Ancestry)',u:'https://www.ancestry.com/discoveryui-content/view/2264543:1068'}
 };
 // a = Ahnentafel number with Dad as 1. side: j = Jurkonis, w = Wege
@@ -201,13 +249,13 @@ const P={
  b:['The "Wiggy" name is Wege. Eldest child of Oscar and Ardella Wege, raised near Manawa, Wisconsin.','In the 1940 census she is 16, living in Manawa with her parents and three younger siblings.','Married Albinas in Waupaca County, Wisconsin.','Her brother Bert\'s 2019 obituary lists her as "Mildred Jurkonis".'],
  sib:[{n:'Hildegard (Wege) Mittelstadt',l:'born about 1926'},{n:'Kenneth Oscar Wege',l:'1927 – 2013'},{n:'Hilbert "Bert" Wege',l:'14 Aug 1932, Manawa – 10 Apr 2019, Hayward, Wisconsin. Air Force, then an airline flight dispatcher'}],
  src:['af','c40','wim','hw']},
-4:{n:'Paul (Povilas) Jurkonis',s:'Great-grandfather',life:'About 1874, Lithuania – 18 Nov 1943, Springfield, Illinois',c:'proven',side:'j',
- b:['Born in Lithuania; Povilas is the Lithuanian form of Paul. That is the name on his 1917 WWI draft card.','Coal miner and member of the Progressive Mine Workers of America, the union Illinois miners formed in 1932.','Lived in Springfield 27 years, last at 924 North Fifth Street.','Services were run by the Lithuanian Workers Alliance. He is buried in Roselawn Memorial Park, Springfield.','Brothers: Adam Jurkonis of Springfield and Thomas Jurkonis of Youngstown, Ohio.','Possible arrival: a "Pawel Jurkanis," born about 1869–1879, sailed Hamburg to New York via Southampton and Cherbourg. Not yet confirmed as him.'],
+4:{n:'Paul (Povilas) Jurkonis',s:'Great-grandfather',life:'2 Jun 1873, Lithuania – 18 Nov 1943, Springfield, Illinois',c:'proven',side:'j',
+ b:['Born 2 June 1873 in Lithuania, per his WWI draft card. Povilas is Lithuanian for Paul; in Philadelphia he was recorded as Pawel.','Married Kazimiera Mikelionis in Philadelphia on 17 October 1911.','By about 1916 the couple had moved to Springfield, where he mined coal for 27 years. Member of the Progressive Mine Workers of America.','Became a U.S. citizen on 9 November 1938.','Lived last at 924 North Fifth Street. Services were run by the Lithuanian Workers Alliance; buried in Roselawn Memorial Park.','Brothers: Adam Jurkonis of Springfield and Thomas Jurkonis of Youngstown, Ohio.'],
  sib:[{n:'Thomas Jurkonis',l:'1864, Lithuania – 16 Feb 1944, Youngstown, Ohio'},{n:'Adam Jurkonis',l:'1865, Lithuania – 28 Aug 1952, Springfield. Coal mining family in Menard County, 1910–1920'}],
- src:['pj','ww1','c30','aj','tj','hpl']},
-5:{n:'Kaze Marie (Mikelonis) Jurkonis',s:'Great-grandmother',life:'1886, Lithuania – 22 Sep 1970, Houston, Texas',c:'proven',side:'j',
- b:['Born in Lithuania in 1886, daughter of Anthony Mikelonis, per her Texas death certificate. That settles her birth year; her gravestone\'s 1873 is wrong.','Her draft-card nickname was "Hazie". The Illinois death index spells her "Yaze Mary".','Member of the Association of Lithuanian Workers.','Living in Milwaukee in the 1950 census, as was Albinas. Died in a Houston nursing home at 84 and was buried beside Paul in Springfield.','She is named as mother on her son Vito\'s Iowa marriage record.'],
- src:['txd','kj','leg','c30','iam']},
+ src:['pj','ww1','fsm','fsn','c30','aj','tj']},
+5:{n:'Kaze Marie (Mikelonis) Jurkonis',s:'Great-grandmother',life:'6 Feb 1886, Lithuania – 22 Sep 1970, Houston, Texas',c:'proven',side:'j',
+ b:['Born Kazimiera Mikelionis on 6 February 1886 in Lithuania, daughter of Anthony Mikelonis and Liudvika Rasiulytė, per her Texas death record. Her gravestone\'s 1873 is wrong.','Married Paul in Philadelphia on 17 October 1911, at 25.','Her draft-card nickname was "Hazie". The Illinois death index spells her "Yaze Mary".','Member of the Association of Lithuanian Workers. Living in Milwaukee in the 1950 census.','Died in a Houston nursing home at 84 and was buried beside Paul in Springfield.'],
+ src:['fsk','txd','fsm','kj','leg','c30']},
 6:{n:'Oscar Albert Wege',s:'Great-grandfather',life:'16 Nov 1893, Union, Waupaca County, Wisconsin – 29 Oct 1950',c:'proven',side:'w',
  b:['Marked as a military veteran on his memorial.','Married Ardella Fietzer in 1922.','Living in Manawa with Ardella and four children in 1940.','Buried at Union Cemetery, Symco, Wisconsin.'],
  sib:[{n:'Hugo K. Wege',l:'1892 – 1972'},{n:'Paul Wege',l:'1896 – 1980'},{n:'Minnie A. (Wege) Klingert Stapel',l:'1899 – 1990'}],
@@ -216,24 +264,34 @@ const P={
  b:['Born in the town of Union, Waupaca County.','Married Oscar Wege in 1922; widowed in 1950. Lived another 44 years.'],
  sib:[{n:'Herbert Gottlieb Fietzer',l:'1913 – 1991'}],src:['aw','hw','c40']},
 8:{n:'— Jurkonis',s:'2× great-grandfather',life:'Lithuania',c:'likely',side:'j',b:['Paul\'s father, recorded only as "Jurkonis, born Lithuania" on Paul\'s 1943 death record. First name not yet found.'],src:['pj']},
-10:{n:'Anthony Mikelonis',s:'2× great-grandfather',life:'Lithuania',c:'proven',side:'j',b:['Kaze\'s father, named on her 1970 Texas death certificate.','Probably never came to America; no U.S. record of him found yet.'],src:['txd']},
-12:{n:'William Carl Wege',s:'2× great-grandfather',life:'1852, Germany – 1918',c:'proven',side:'w',
- b:['Born in Germany. Married Pauline Schoen in 1889.','Buried at Trinity Lutheran Cemetery, Bear Creek, Wisconsin.'],src:['ww']},
-13:{n:'Pauline (Schoen) Wege',s:'2× great-grandmother',life:'1859 – 1933',c:'proven',side:'w',
- b:['Daughter of Gottlieb and Henrietta Schoen.','Widowed in 1918. In the 1920 census she is head of the house with her children, Oscar included (indexed as "Lucas").'],
- sib:[{n:'Augusta (Schoen) Splitt',l:'1856 – 1931'},{n:'Louise (Schoen) Splitt',l:'1866 – 1943'},{n:'Herman W. Schoen',l:'1873 – 1918'}],src:['pw']},
-14:{n:'Emil Feitzer',s:'2× great-grandfather',life:'30 Aug 1873, Germany – Oct 1938',c:'proven',side:'w',
- b:['Born in Germany. Married Albertena Preuss in 1901.','The family spelling drifted between Feitzer and Fietzer.','Buried at Union Cemetery, Symco.'],
- sib:[{n:'Louise (Feitzer) Nehring',l:'1871 – 1963'}],src:['ef']},
-15:{n:'Albertena (Preuss) Feitzer',s:'2× great-grandmother',life:'1875 – 1951',c:'proven',side:'w',
- b:['One of at least nine children of Gottlieb and Augusta Preuss.'],
- sib:[{n:'Bertha (Preuss) Lichtenberg',l:'1873 – 1934'},{n:'Leopold Preuss',l:'1877 – 1944'},{n:'Otto Preuss',l:'1879 – 1974'},{n:'Gustav Preuss',l:'1881 – 1918'},{n:'Anna (Preuss) Froemming',l:'1884 – 1974'},{n:'Amelia (Preuss) Dahlke',l:'1886 – 1927'},{n:'William F. Preuss',l:'1890 – 1962'},{n:'Clara (Preuss) Williams',l:'1891 – 1980'}],src:['ap']},
-26:{n:'Gottlieb Schoen',s:'3× great-grandfather',life:'1829 – 1905',c:'proven',side:'w',b:['The earliest-born ancestor found so far.','Buried with Henrietta at Union Cemetery, Symco, Wisconsin.'],src:['gs']},
-27:{n:'Henrietta (Siewert) Schoen',s:'3× great-grandmother',life:'1832 – 1904',c:'proven',side:'w',b:['Wife of Gottlieb Schoen; mother of four known children.'],src:['hs']},
-28:{n:'Christof Feitzer',s:'3× great-grandfather',life:'1846 – 1902',c:'proven',side:'w',b:['Father of Emil Feitzer. Listed on Emil\'s memorial.'],src:['ef']},
-29:{n:'Paulena Feitzer',s:'3× great-grandmother',life:'1836 – 1917',c:'proven',side:'w',b:['Mother of Emil Feitzer. Maiden name not yet found.'],src:['ef']},
-30:{n:'Gottlieb Preuss',s:'3× great-grandfather',life:'1842 – 1933',c:'proven',side:'w',b:['Lived to about 90. Found in Waupaca County in the 1900 through 1930 censuses.','Buried at Union Cemetery, Symco.'],src:['gp']},
-31:{n:'Augusta (Braun) Preuss',s:'3× great-grandmother',life:'1850 – 1927',c:'proven',side:'w',b:['Wife of Gottlieb Preuss; mother of Albertena and at least eight others.'],src:['ap']}
+10:{n:'Anthony Mikelonis',s:'2× great-grandfather',life:'About 1852 – 1907, Lithuania',c:'proven',side:'j',b:['Kaze\'s father, named on her Texas death record (Antanas Mikelionis in Lithuanian).','The FamilySearch Family Tree gives 1852–1907; he never came to America.','Other children: John Mikelionis (1892–1957) and Marija Mikelionytė (1901–1977).'],src:['fsk','txd','fsj']},
+12:{n:'William Carl Wege',s:'2× great-grandfather',life:'29 Sep 1852, Jarchlin, Pomerania – 25 Jun 1918, Lebanon, Wisconsin',c:'proven',side:'w',
+ b:['Born Wilhelm Carl Gottlieb Weege in Jarchlin, Pomerania, Prussia, now Jarchlino, Poland. Birthplace from the FamilySearch Family Tree.','Married Pauline Schoen on 16 September 1889 at Dupont, Waupaca County. The marriage record names his parents, Wilhelm Wege and Caroline Borkhardt.','Farmed in Union and then Lebanon townships. Buried at Trinity Lutheran Cemetery, Bear Creek.'],
+ sib:[{n:'Friedrich Albert Gustav Weege',l:'1855 – 1934'}],src:['fsw','ww','fst']},
+13:{n:'Pauline (Schoen) Wege',s:'2× great-grandmother',life:'1 Apr 1859, Nowaszyce, Posen – 9 Jan 1933, Appleton, Wisconsin',c:'proven',side:'w',
+ b:['Born Wilhelmine Pauline Schön near Gniezno in the Prussian province of Posen, now Poland. Birthplace from the FamilySearch Family Tree.','Married William Carl Wege in 1889; six children, Oscar the third.','Widowed in 1918. Head of the house in the 1920 census.'],
+ sib:[{n:'Augusta (Schoen) Splitt',l:'1856 – 1931'},{n:'Louise (Schoen) Splitt',l:'1866 – 1943'},{n:'Herman W. Schoen',l:'1873 – 1918'}],src:['pw','fsw','fst']},
+14:{n:'Emil Fietzer',s:'2× great-grandfather',life:'30 Aug 1873, Posen, Prussia – 23 Oct 1938, Manawa, Wisconsin',c:'proven',side:'w',
+ b:['Born in the Prussian province of Posen, now Poland. The family spelling drifted between Fützer, Feitzer and Fietzer.','Married Albertena Preuss at Symco on 24 October 1901.','Buried at Union Cemetery, Symco.'],
+ sib:[{n:'Louise (Feitzer) Nehring',l:'1871 – 1963'}],src:['ef','fst']},
+15:{n:'Albertena (Preuss) Fietzer',s:'2× great-grandmother',life:'28 Dec 1875, Posen, Prussia – 12 Aug 1951, Union, Wisconsin',c:'proven',side:'w',
+ b:['Born Louise Wilhelmina Albertina Preuss in the province of Posen, now Poland.','One of at least nine children of Gottlieb and Augusta Preuss.'],
+ sib:[{n:'Bertha (Preuss) Lichtenberg',l:'1873 – 1934'},{n:'Leopold Preuss',l:'1877 – 1944'},{n:'Otto Preuss',l:'1879 – 1974'},{n:'Gustav Preuss',l:'1881 – 1918'},{n:'Anna (Preuss) Froemming',l:'1884 – 1974'},{n:'Amelia (Preuss) Dahlke',l:'1886 – 1927'},{n:'William F. Preuss',l:'1890 – 1962'},{n:'Clara (Preuss) Williams',l:'1891 – 1980'}],src:['ap','fst']},
+26:{n:'Gottlieb Schoen',s:'3× great-grandfather',life:'3 Dec 1829, Widzim, Posen – 25 Nov 1905, Union, Wisconsin',c:'proven',side:'w',b:['Born Johann Gottlieb Schön in Widzim, Bomst County, Posen, now Poland.','Married Henriette Seifert at Schwenten on 14 June 1855.','Came to Wisconsin around 1882; filed his citizenship declaration at Waupaca on 25 October 1886.','Buried with Henrietta at Union Cemetery, Symco.'],src:['gs','fst']},
+27:{n:'Henriette (Seifert) Schoen',s:'3× great-grandmother',life:'22 Jun 1833, Schwenten, Posen – 26 Nov 1904, Union, Wisconsin',c:'proven',side:'w',b:['Born Wilhelmine Henriette Louise Seifert in Schwenten (now Świętno, Poland). Her gravestone index reads "Siewert"; the 1889 marriage record says Seifert.'],src:['hs','fsw','fst']},
+28:{n:'Christoph Fützer',s:'3× great-grandfather',life:'13 Dec 1846, Gay, Posen – 23 Aug 1902, Union, Wisconsin',c:'proven',side:'w',b:['Born near Strzelno in the province of Posen, now Poland. Father of Emil.'],src:['ef','fst']},
+29:{n:'Pauline (Huff) Fützer',s:'3× great-grandmother',life:'3 Dec 1835, Wulka Orchowska, Posen – 15 Feb 1917, Union, Wisconsin',c:'proven',side:'w',b:['Mother of Emil. Born near Mogilno, Posen, now Poland. Her maiden name Huff comes from the FamilySearch Family Tree.'],src:['ef','fst']},
+30:{n:'Gottlieb Preuss',s:'3× great-grandfather',life:'15 Jan 1843, Schokken, Posen – 5 Nov 1933, Union, Wisconsin',c:'proven',side:'w',b:['Born Friedrich Gottlieb Preuss; baptized at the Lutheran church in Schokken (now Skoki, Poland).','Lived to 90. Buried at Union Cemetery, Symco.'],src:['gp','fst']},
+31:{n:'Augusta (Braun) Preuss',s:'3× great-grandmother',life:'13 Oct 1849, Germany – 3 Jun 1927, Helvetia, Wisconsin',c:'proven',side:'w',b:['Born Auguste Louise Wilhelmina Braun. Mother of Albertena and at least eight others.'],src:['ap','fst']},
+11:{n:'Liudvika (Rasiulytė) Mikelionienė',s:'2× great-grandmother',life:'Lithuania',c:'proven',side:'j',b:['Kaze\'s mother, recorded as "Luidvica Rasiulyte" on Kaze\'s Texas death record.','Rasiulytė is a Lithuanian maiden name: daughter of a Rasiulis.'],src:['fsk']},
+24:{n:'Wilhelm Friedrich Philipp Weege',s:'3× great-grandfather',life:'7 Dec 1820, Friedrichsgnade, Pomerania – 1 Mar 1873, Jarchlin, Pomerania',c:'likely',side:'w',b:['Named as William Carl\'s father on the 1889 marriage record. Dates and places from the FamilySearch Family Tree.','Married Caroline Borchardt at Jarchlin on 19 July 1842. Never came to America.'],src:['fsw','fst']},
+25:{n:'Caroline (Borchardt) Weege',s:'3× great-grandmother',life:'1821, Pomerania',c:'likely',side:'w',b:['Named as William Carl\'s mother ("Caroline Borkhardt") on the 1889 marriage record. Full name Caroline Sophie Charlotte Borchardt in the FamilySearch Family Tree.'],src:['fsw','fst']},
+48:{n:'Christian Friedrich Weege',s:'4× great-grandfather',life:'1785 – 1827, Pomerania',c:'likely',side:'w',b:['Father of Wilhelm Friedrich Philipp Weege, per the FamilySearch Family Tree. The oldest ancestor found so far.'],src:['fst']},
+49:{n:'Ernestine (Reinke) Weege',s:'4× great-grandmother',life:'1789, Pomerania',c:'likely',side:'w',b:['Mother of Wilhelm Friedrich Philipp Weege, per the FamilySearch Family Tree.'],src:['fst']},
+52:{n:'Christian Schoen',s:'4× great-grandfather',life:'About 1790, Posen',c:'likely',side:'w',b:['Father of Gottlieb Schoen, per the FamilySearch Family Tree.'],src:['fst']},
+53:{n:'Anna Rosina (Mueller) Schoen',s:'4× great-grandmother',life:'1792 – 1880, Posen',c:'likely',side:'w',b:['Mother of Gottlieb Schoen, per the FamilySearch Family Tree.'],src:['fst']},
+60:{n:'Matthias Preuss',s:'4× great-grandfather',life:'1815 – 1886, Posen',c:'likely',side:'w',b:['Father of Gottlieb Preuss and nine other children, per the FamilySearch Family Tree.'],src:['fst']},
+61:{n:'Anna Wilhelmine (Kelm) Preuss',s:'4× great-grandmother',life:'1819 – 1856, Posen',c:'likely',side:'w',b:['Mother of Gottlieb Preuss, per the FamilySearch Family Tree. She died at about 37.'],src:['fst']}
 };
 const rel=['Dad','Grandparents','Great-grandparents','2× great-grandparents','3× great-grandparents'];
 const gen=a=>Math.floor(Math.log2(a));
@@ -242,7 +300,7 @@ const tagOf={proven:['t-proven','Proven by records'],likely:['t-likely','Likely'
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ---- fan chart
-const fan=document.getElementById('fan'),cx=500,cy=525,r0=78,ring=[78,170,262,354,446];
+const fan=document.getElementById('fan'),cx=500,cy=490,r0=62,ring=[62,128,194,282,372,482];
 let sel=2;
 const pt=(r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];
 function arc(r1,r2,a1,a2){const[p1x,p1y]=pt(r2,a1),[p2x,p2y]=pt(r2,a2),[p3x,p3y]=pt(r1,a2),[p4x,p4y]=pt(r1,a1),l=(a1-a2)>180?1:0;
@@ -253,13 +311,13 @@ function short(p,g){if(!p)return['Not found',''];const mm=/mother/.test(p.s)&&p.
 function drawFan(){let h='';
  h+=`<path data-a="1" d="M${cx-r0},${cy}A${r0},${r0} 0 0 1 ${cx+r0},${cy}Z" style="fill:var(--jur)" class="${sel===1?'sel':''}"></path>`;
  h+=`<text x="${cx}" y="${cy-36}" text-anchor="middle" font-size="15" font-weight="600">Paul Michael</text><text x="${cx}" y="${cy-17}" text-anchor="middle" font-size="15" font-weight="600">Jurkonis</text>`;
- for(let g=1;g<=4;g++){const n=2**g,span=180/n,r1=ring[g-1]+2,r2=ring[g];
+ for(let g=1;g<=5;g++){const n=2**g,span=180/n,r1=ring[g-1]+2,r2=ring[g];
   for(let i=0;i<n;i++){const a=n+i,p=P[a],a1=180-i*span,a2=a1-span,s=side(a);
    const fill=p?`var(--${s==='j'?'jur':'weg'}${g>=3?'2':''})`:'';
    h+=`<path data-a="${a}" d="${arc(r1,r2,a1,a2)}" ${p?`style="fill:${fill}"`:'class="u"'} ${sel===a?'class="sel"':''}><title>${esc(p?p.n:'Not found yet')}</title></path>`;
    const mid=(a1+a2)/2,rm=(r1+r2)/2,[x,y]=pt(rm,mid),[t1,t2]=short(p,g),cls=p?'':'class="u"';
    if(g<=2){const rot=90-mid;h+=`<text ${cls} transform="translate(${x},${y}) rotate(${rot})" text-anchor="middle" font-size="${g===1?17:14}" font-weight="600" y="-4">${esc(t1)}</text><text ${cls} transform="translate(${x},${y}) rotate(${rot})" text-anchor="middle" font-size="13" y="14">${esc(t2)}</text>`}
-   else{let rot=-mid;if(mid>90)rot=180-mid;h+=`<text ${cls} transform="translate(${x},${y}) rotate(${rot})" text-anchor="middle" font-size="${g===3?12:11.5}" font-weight="600" y="-3">${esc(t1)}</text><text ${cls} transform="translate(${x},${y}) rotate(${rot})" text-anchor="middle" font-size="11" y="11">${esc(t2)}</text>`}
+   else if(p||g<5){let rot=-mid;if(mid>90)rot=180-mid;h+=`<text ${cls} transform="translate(${x},${y}) rotate(${rot})" text-anchor="middle" font-size="${g===3?12:g===4?11.5:10.5}" font-weight="600" y="-3">${esc(t1)}</text><text ${cls} transform="translate(${x},${y}) rotate(${rot})" text-anchor="middle" font-size="11" y="11">${esc(t2)}</text>`}
   }}
  fan.innerHTML=h}
 fan.addEventListener('click',e=>{const t=e.target.closest('path');if(t){sel=+t.dataset.a;drawFan();showCard(sel)}});
@@ -279,18 +337,23 @@ document.getElementById('card').addEventListener('click',e=>{const b=e.target.cl
 
 // ---- timeline
 const T=[
-[1829,'w','Gottlieb Schoen is born. He is the earliest ancestor found so far.'],
-[1852,'w','William Carl Wege is born in Germany.'],
-[1859,'w','Pauline Schoen is born.'],
+[1785,'w','Christian Friedrich Weege, the oldest ancestor found, is born in Pomerania.'],
+[1820,'w','Wilhelm Friedrich Philipp Weege is born at Friedrichsgnade, Pomerania.'],
+[1829,'w','Gottlieb Schoen is born at Widzim, Posen, 3 December.'],
+[1842,'w','Wilhelm Weege marries Caroline Borchardt at Jarchlin, Pomerania.'],
+[1852,'w','William Carl Wege is born at Jarchlin, Pomerania, 29 September.'],
+[1855,'w','Gottlieb Schoen marries Henriette Seifert at Schwenten, Posen.'],
+[1859,'w','Pauline Schoen is born at Nowaszyce, Posen, 1 April.'],
 [1864,'j','Thomas Jurkonis, Paul\'s older brother, is born in Lithuania.'],
-[1873,'w','Emil Feitzer is born in Germany, 30 August.'],
-[1874,'j','About now, Paul (Povilas) Jurkonis is born in Lithuania.'],
-[1886,'j','Kaze Mikelonis is born in Lithuania, daughter of Anthony Mikelonis.'],
+[1873,'w','Emil Fietzer is born in Posen, 30 August. In Lithuania, Paul Jurkonis is born 2 June.'],
+[1882,'w','About now, Gottlieb and Henriette Schoen bring their family to Waupaca County.'],
+[1886,'j','Kazimiera (Kaze) Mikelionis is born in Lithuania, 6 February, to Anthony Mikelonis and Liudvika Rasiulytė.'],
 [1889,'w','William Carl Wege marries Pauline Schoen.'],
 [1893,'w','Oscar Albert Wege is born in Union, Waupaca County, 16 November.'],
 [1901,'w','Emil Feitzer marries Albertena Preuss.'],
 [1903,'w','Ardella Fietzer is born in Union, 13 November.'],
 [1910,'j','Adam Jurkonis, Paul\'s brother, is raising a family in Menard County, Illinois, coal country north of Springfield.'],
+[1911,'j','Paul and Kaze marry in Philadelphia, 17 October.'],
 [1912,'j','Vito Jurkonis, Albinas\'s big brother, is born 28 October.'],
 [1916,'j','Paul and Kaze settle in Springfield, Illinois. Daughter Aldona is born 17 June.'],
 [1917,'j','Paul registers for the WWI draft as "Povilas Jurkones," Springfield.'],
@@ -300,6 +363,7 @@ const T=[
 [1930,'j','Census: Paul (miner), Kaze, Vito and Albin at home in Sangamon County.'],
 [1932,'w','Bert Wege, Mildred\'s little brother, is born in Manawa.'],
 [1933,'w','Pauline Wege and Gottlieb Preuss die.'],
+[1938,'j','Paul becomes a U.S. citizen, 9 November.'],
 [1940,'w','Census: Oscar, Ardella, Mildred (16), Hildegard, Kenneth and Bert in Manawa.'],
 [1943,'j','Albin is in the Navy at Pensacola. Paul dies in Springfield, 18 November.'],
 [1950,'j','Census: Albinas and Mildred in Milwaukee. Oscar Wege dies 29 October.'],
@@ -317,7 +381,9 @@ tlf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 // ---- places
 const L=[
 {id:'lt',m:'eu',n:'Lithuania',lat:55.2,lon:23.9,s:'j',e:['Paul, Adam and Thomas Jurkonis born here, 1860s–1870s','Village not yet found']},
-{id:'de',m:'eu',n:'Germany',lat:52.6,lon:14.5,s:'w',e:['William Carl Wege (1852) and Emil Feitzer (1873) born here','Exact towns not yet found']},
+{id:'po',m:'eu',n:'Pomerania',lat:53.6,lon:15.3,s:'w',e:['Jarchlin (now Jarchlino, Poland): William Carl Wege born 1852','Friedrichsgnade: his father Wilhelm born 1820','Weege family here back to at least 1785']},
+{id:'pz',m:'eu',n:'Posen',lat:52.4,lon:17.2,s:'w',e:['Widzim and Schwenten: Gottlieb Schoen and Henriette Seifert, born 1829 and 1833','Nowaszyce, near Gniezno: Pauline Schoen born 1859','Near Strzelno and Mogilno: Christoph Fützer and Pauline Huff','Schokken (Skoki): Gottlieb Preuss baptized 1843','Emil Fietzer and Albertena Preuss born here, 1873 and 1875','All now in Poland']},
+{id:'ph',m:'us',n:'Philadelphia',lat:39.95,lon:-75.17,s:'j',e:['Paul (Pawel) and Kazimiera married here, 17 October 1911']},
 {id:'ia',m:'us',n:'Iowa',lat:41.9,lon:-93.4,s:'j',e:['Vito Jurkonis married Marian E. Nygren here; Paul and Kaze named as his parents']},
 {id:'sp',m:'us',n:'Springfield, Illinois',lat:39.8,lon:-89.65,s:'j',e:['Paul mined coal here about 27 years','Aldona born 1916, Albinas born 1922','Paul buried at Roselawn, 1943; Kaze beside him, 1970','Aldona buried at Oak Ridge Cemetery, also Lincoln\'s resting place']},
 {id:'yo',m:'us',n:'Youngstown, Ohio',lat:41.1,lon:-80.65,s:'j',e:['Great-great-uncle Thomas Jurkonis died here, 1944']},
@@ -327,13 +393,13 @@ const L=[
 {id:'hu',m:'us',n:'Houston, Texas',lat:29.76,lon:-95.37,s:'j',e:['Paul Michael born in Texas, 1958','Kaze died here, 1970']},
 {id:'na',m:'us',n:'Nacogdoches, Texas',lat:31.6,lon:-94.66,s:'j',e:['Albinas and Mildred retired here','Mildred died 2008, Albinas 2010']},
 {id:'hy',m:'us',n:'Hayward, Wisconsin',lat:46.01,lon:-91.48,s:'w',e:['Bert Wege retired here; died 2019']}];
-const US={x0:-98,x1:-79,y0:48,y1:27,w:640,h:430},EU={x0:10,x1:28,y0:58,y1:49,w:300,h:300};
+const US={x0:-98,x1:-73,y0:48,y1:27,w:640,h:430},EU={x0:10,x1:28,y0:58,y1:49,w:300,h:300};
 const proj=(b,p)=>[(p.lon-b.x0)/(b.x1-b.x0)*b.w,(p.lat-b.y0)/(b.y1-b.y0)*b.h];
 let pSel='sp';
 function drawMaps(){for(const[id,b,m]of[['mapUS',US,'us'],['mapEU',EU,'eu']]){let h='';
  for(let lo=Math.ceil(b.x0/5)*5;lo<=b.x1;lo+=5){const x=proj(b,{lon:lo,lat:b.y0})[0];h+=`<line x1="${x}" x2="${x}" y1="0" y2="${b.h}" stroke="var(--line)"/>`}
  for(let la=Math.ceil(b.y1/5)*5;la<=b.y0;la+=5){const y=proj(b,{lon:b.x0,lat:la})[1];h+=`<line y1="${y}" y2="${y}" x1="0" x2="${b.w}" stroke="var(--line)"/>`}
- if(m==='us'){const route=['sp','pn','mk','hu','na'].map(k=>proj(b,L.find(l=>l.id===k)));h+=`<polyline points="${route.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 5"/>`;
+ if(m==='us'){const route=['ph','sp','pn','mk','hu','na'].map(k=>proj(b,L.find(l=>l.id===k)));h+=`<polyline points="${route.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 5"/>`;
   const[a,c]=[proj(b,L.find(l=>l.id==='mn')),proj(b,L.find(l=>l.id==='mk'))];h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="var(--pine)" stroke-width="2" stroke-dasharray="6 5"/>`}
  for(const l of L.filter(l=>l.m===m)){const[x,y]=proj(b,l),right=x<b.w*.62;
   h+=`<circle data-p="${l.id}" cx="${x}" cy="${y}" r="${pSel===l.id?11:8}" fill="var(--${l.s==='j'?'amber':'pine'})" stroke="var(--bg)" stroke-width="3"><title>${esc(l.n)}</title></circle>
@@ -372,10 +438,95 @@ const D=[
 document.getElementById('docs').innerHTML=D.map(([t,m,q,k])=>`<div class="doc"><h3>${esc(t)}</h3><p class="meta">${esc(m)}</p><blockquote>${esc(q)}</blockquote><a href="${esc(S[k].u)}" target="_blank" rel="noopener">Open the record</a></div>`).join('');
 addEventListener('claude:export',e=>{e.detail.setRows('#tl',T.map(([y,s,t])=>({Year:String(y),Side:s==='j'?'Jurkonis':'Wege',Event:t})))});
 
+// ---- branches (descendancy register)
+const K=(n,y,sp,g,to)=>({n,y,sp,g,to});
+const FAM={
+cw:{h:['Christian Friedrich Weege','1785–1827'],w:['Ernestine Reinke','b. 1789'],m:'Pomerania',k:[K('Ludwig Gottfried Weege','b. 1815'),K('Anna Sophie Caroline Weege','b. 1819'),K('Wilhelm Friedrich Philipp Weege','1820–1873',0,0,'wc'),K('Carl Friedrich Weege','1825–1859')]},
+cs:{h:['Christian Schön','b. about 1790'],w:['Anna Rosina Müller','1792–1880'],m:'Posen',k:[K('Caroline Wilhelmine Schön','b. 1821'),K('Carl Diengott Schön','b. 1824'),K('Johann August Schön','1826–1900'),K('Johann Gottlieb Schön','1829–1905',0,0,'sh'),K('Johann Traugott Schön','1833–1925')]},
+mp:{h:['Matthias Preuss','1815–1886'],w:['Anna Wilhelmine Kelm','1819–1856'],m:'Posen',k:[K('Johann Julius','1839–1915'),K('Juliane Beate','1841–1916'),K('Friedrich Gottlieb Preuss','1843–1933',0,0,'pb'),K('August Wilhelm','1846, died as a baby'),K('Julius Edward','1847–1932'),K('Ottilie Auguste','b. 1850'),K('Anna Justina','1852, died as a baby'),K('Daniel Herrmann','1853–1855'),K('Wilhelmine Mathilde','b. 1856'),K('Bertha Albertine','1859–1860')]},
+wc:{h:['Wilhelm F. P. Weege','1820–1873'],w:['Caroline Borchardt','b. 1821'],m:'Married 1842, Jarchlin, Pomerania',up:['cw'],k:[K('William Carl Wege','1852–1918 · came to Wisconsin',0,0,'ws'),K('Friedrich Albert Gustav Weege','1855–1934','Ottilie Herz',['Martha 1888–1929','Ewald 1889–1966','Albert 1891–1962','Richard 1893–1969','Friedrich Otto 1895–1979','Emma b. 1897','Therese 1901–1994'])]},
+sh:{h:['Gottlieb Schoen','1829–1905'],w:['Henriette Seifert','1833–1904'],m:'Married 1855, Schwenten, Posen',up:['cs'],k:[K('Auguste Schoen','1856–1931','Mr. Splitt'),K('Pauline Schoen','1859–1933',0,0,'ws'),K('Louise Schoen','1866–1943','Mr. Splitt'),K('Herman William Schoen','1873–1918')]},
+fh:{h:['Christoph Fützer','1846–1902'],w:['Pauline Huff','1835–1917'],m:'Posen, then Wisconsin',k:[K('Louisa Fietzer','1871–1963','Mr. Nehring'),K('Emil Fietzer','1873–1938',0,0,'fp')]},
+pb:{h:['Gottlieb Preuss','1843–1933'],w:['Auguste Braun','1849–1927'],m:'Posen, then Wisconsin',up:['mp'],k:[K('Bertha','1873–1934','Mr. Lichtenberg'),K('Albertina Preuss','1875–1951',0,0,'fp'),K('Emma','1875–1955'),K('Leopold','1877–1944'),K('Otto','1879–1974'),K('Gustav','1881–1918'),K('Anna','1884–1974','Mr. Froemming'),K('Amelia','b. 1886','Mr. Dahlke'),K('Helen','1888–1955'),K('William','1890–1962'),K('Clara','1891–1980','Mr. Williams'),K('George','1895–1973')]},
+jk:{h:['— Jurkonis','first name not found'],m:'Lithuania',k:[K('Thomas Jurkonis','1864–1944 · Youngstown, Ohio'),K('Adam Jurkonis','1865–1952 · Springfield, Illinois'),K('Paul (Povilas) Jurkonis','1873–1943',0,0,'pk')]},
+mk:{h:['Antanas Mikelionis','1852–1907'],w:['Liudvika Rasiulytė','b. 1864'],m:'Lithuania',k:[K('Kazimiera (Kaze) Mikelionis','1886–1970',0,0,'pk'),K('John Mikelionis','1892–1957'),K('Marija Mikelionytė','1901–1977')]},
+ws:{h:['William Carl Wege','1852–1918'],w:['Pauline Schoen','1859–1933'],m:'Married 1889, Dupont, Wisconsin',up:['wc','sh'],k:[K('Reinhardt Wege','1890–1969','Louisa Pelzer',['Alvin 1914–1991','Lanehardt 1915–1984','Harry 1921–2002']),K('Hugo Wege','1892–1972','Alma Lichtenberg',['Geraldine 1926–2020','Harlan 1927–1996','Merlyn 1930–2018','Arlyse 1932–2009']),K('Oscar Albert Wege','1893–1950',0,0,'oa'),K('Meta Wege','1895–1953','Walter Handrich',['Everett 1915–1982','Melvin 1919–1950','Russell 1921–1971','Gerhard 1926–1976','Shirley 1932–1993','Alfred 1935–2020']),K('Paul Richard Wege','1896–1980'),K('Minnie Wege','1899–1990','Edward Klingert',['Dorothy 1923–1996','James 1924–1986','Jane 1924–2020','Anita 1928–2007','Edward 1930–1984'])]},
+fp:{h:['Emil Fietzer','1873–1938'],w:['Albertina Preuss','1875–1951'],m:'Married 1901, Symco, Wisconsin',up:['fh','pb'],k:[K('Ardella Fietzer','1903–1995',0,0,'oa'),K('Leonard','1907, died as a baby'),K('Infant','1908'),K('Alfred Fietzer','1910–1963'),K('Herbert Fietzer','1913–1991'),K('Frona','1918–1919')]},
+pk:{h:['Paul (Povilas) Jurkonis','1873–1943'],w:['Kazimiera (Kaze) Mikelionis','1886–1970'],m:'Married 1911, Philadelphia',up:['jk','mk'],k:[K('Vito Paul Jurkonis','1912–1973','Marian Nygren, born in Sweden'),K('Aldona Jurkonis','1916–1918'),K('Albinas Keistutis Jurkonis','1922–2010',0,0,'am')]},
+oa:{h:['Oscar Albert Wege','1893–1950'],w:['Ardella Fietzer','1903–1995'],m:'Married 1922, Symco, Wisconsin',up:['ws','fp'],k:[K('Mildred A. Wege','1924–2008',0,0,'am'),K('Hildegarde Wege','1925–2005','Clarence Mittelstaedt'),K('Kenneth Wege','1927–2013','June Hitzke'),K('Hilbert Wege','1932–2019')]},
+am:{h:['Albinas Keistutis Jurkonis','1922–2010'],w:['Mildred A. Wege','1924–2008'],m:'Navy aviator and a girl from Manawa',up:['pk','oa'],k:[K('Paul Michael Jurkonis','Your dad',0,0,'dad')]},
+dad:{h:['Paul Michael Jurkonis','Your dad'],m:'Texas',up:['am'],k:[K('Paul Michael Jurkonis II',0,'Rachelle',['Harlan','Millie (twins)'],'you'),K('Caleb Joshua Jurkonis',0,'Emerson',['Lincoln','Theodore','Ralph'],'you')]}
+};
+// parents of each family = families whose kid points to it
+Object.values(FAM).forEach(f=>f.up=f.up||[]);
+let brZ=0,brDone=false;
+function drawBranches(){
+ if(brDone)return;brDone=true;
+ const inn=document.getElementById('brIn'),CW=172,GX=46,GY=120;
+ const depth={};(function d(k,n){depth[k]=Math.max(depth[k]||0,n);FAM[k].up.forEach(u=>d(u,n+1))})('dad',0);
+ const maxD=Math.max(...Object.values(depth));
+ let h='';
+ for(const [key,f] of Object.entries(FAM)){
+  const cols=Math.min(f.k.length,f.k.length>8?6:5);f.cols=cols;
+  h+=`<div class="fb" id="fb-${key}" style="width:${cols*CW+(cols-1)*10+24}px"><div class="hd"><b>${esc(f.h[0])}</b><em>${esc(f.h[1])}</em>${f.w?`<b>&amp; ${esc(f.w[0])}</b><em>${esc(f.w[1])}</em>`:''}<small>${esc(f.m)}</small></div><div class="ks" style="grid-template-columns:repeat(${cols},${CW}px)">`+
+  f.k.map(c=>`<div class="kc${c.to?' dl':''}${c.to==='you'?' you':''}"${c.to&&c.to!=='you'?` data-to="${c.to}"`:''}><b>${esc(c.n)}</b>${c.y?`<span class="y">${esc(c.y)}</span>`:''}${c.sp?`<span class="sp">m. ${esc(c.sp)}</span>`:''}${c.g?`<ul>${c.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('')+`</div></div>`}
+ inn.innerHTML=h+'<svg id="brSvg"></svg>';
+ const el=k=>document.getElementById('fb-'+k);
+ for(const k in FAM){FAM[k].w0=el(k).offsetWidth;FAM[k].h0=el(k).offsetHeight}
+ // subtree width (ancestors converge downward)
+ const W=k=>{const f=FAM[k];if(f.W)return f.W;const s=f.up.reduce((a,u)=>a+W(u),0)+GX*Math.max(0,f.up.length-1);return f.W=Math.max(f.w0,s)};
+ W('dad');
+ // row heights by depth
+ const rowH=[];for(const k in FAM){const d=depth[k];rowH[d]=Math.max(rowH[d]||0,FAM[k].h0)}
+ const top0=150,rowY=[];let y=top0;for(let d=maxD;d>=0;d--){rowY[d]=y;y+=rowH[d]+GY}
+ const totalH=y-GY+60;
+ function place(k,x0){const f=FAM[k];f.x=x0+(f.W-f.w0)/2;f.y=rowY[depth[k]]+(rowH[depth[k]]-f.h0);
+  let x=x0+(f.W-(f.up.reduce((a,u)=>a+FAM[u].W,0)+GX*Math.max(0,f.up.length-1)))/2;
+  f.up.forEach(u=>{place(u,x);x+=FAM[u].W+GX})}
+ // families with no descendants path (all are connected to dad here)
+ const pad=60;place('dad',pad);
+ const totalW=FAM.dad.W+pad*2;
+ for(const k in FAM){const e=el(k);e.style.left=FAM[k].x+'px';e.style.top=FAM[k].y+'px'}
+ inn.style.width=totalW+'px';inn.style.height=totalH+'px';
+ // title cartouche + generation labels
+ inn.insertAdjacentHTML('beforeend',`<div class="brT" style="left:0;width:${totalW}px;top:34px"><b>The Branches of the Jurkonis Family</b><i>Lithuania · Pomerania · Posen · Illinois · Wisconsin · Texas</i></div>`);
+ const lab=['Your dad’s children','Your dad','Grandparents','Great-grandparents','2× great-grandparents','3× great-grandparents','4× great-grandparents'];
+ for(let d=0;d<=maxD;d++)inn.insertAdjacentHTML('beforeend',`<div class="brG" style="left:22px;top:${rowY[d]-30}px">${lab[d+1]||''}</div>`);
+ // connectors
+ const svg=document.getElementById('brSvg');svg.setAttribute('width',totalW);svg.setAttribute('height',totalH);
+ const ib=inn.getBoundingClientRect(),sc=ib.width/totalW;let ps='';
+ inn.querySelectorAll('.kc[data-to]').forEach(c=>{
+  const r=c.getBoundingClientRect(),from=c.closest('.fb').id.slice(3),t=FAM[c.dataset.to];
+  const x1=(r.left-ib.left+r.width/2)/sc,y1=FAM[from].y+FAM[from].h0;
+  const isWife=t.w&&t.up.length>1&&t.up[1]===from;
+  const x2=t.x+(t.up.length>1?(isWife?t.w0*.75:t.w0*.25):t.w0/2),y2=t.y;
+  ps+=`<path d="M${x1} ${y1}C${x1} ${y1+GY*.7},${x2} ${y2-GY*.7},${x2} ${y2}" fill="none" stroke="#9b2d1c" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="${x2}" cy="${y2}" r="4" fill="#9b2d1c"/>`});
+ svg.innerHTML=ps;
+ let n=0;for(const k in FAM){n+=FAM[k].k.length+(FAM[k].k.reduce((a,c)=>a+(c.g?c.g.length:0),0))}
+ document.getElementById('brCount').textContent=`${Object.keys(FAM).length} families · ${n} people`;
+ brFit()}
+function brSet(z){const p=document.getElementById('paper'),inn=document.getElementById('brIn');
+ const cx=(p.scrollLeft+p.clientWidth/2)/(brZ||1),cy=(p.scrollTop+p.clientHeight/2)/(brZ||1);
+ brZ=Math.max(.15,Math.min(1.6,z));inn.style.transform=`scale(${brZ})`;
+ const sp=inn.parentElement;inn.style.marginBottom=(parseFloat(inn.style.height)*(brZ-1))+'px';inn.style.marginRight=(parseFloat(inn.style.width)*(brZ-1))+'px';
+ p.scrollLeft=cx*brZ-p.clientWidth/2;p.scrollTop=cy*brZ-p.clientHeight/2}
+function brFit(){const p=document.getElementById('paper'),inn=document.getElementById('brIn');
+ brZ=0;const z=Math.min(p.clientWidth/parseFloat(inn.style.width),p.clientHeight/parseFloat(inn.style.height),1);inn.style.transform=`scale(${z})`;brZ=z;
+ inn.style.marginBottom=(parseFloat(inn.style.height)*(z-1))+'px';inn.style.marginRight=(parseFloat(inn.style.width)*(z-1))+'px';
+ p.scrollLeft=0;p.scrollTop=0}
+document.getElementById('brPlus').onclick=()=>brSet(brZ*1.3);
+document.getElementById('brMinus').onclick=()=>brSet(brZ/1.3);
+document.getElementById('brFit').onclick=brFit;
+(()=>{const p=document.getElementById('paper');let d=null;
+ p.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,l:p.scrollLeft,t:p.scrollTop};p.classList.add('drag');p.setPointerCapture(e.pointerId)});
+ p.addEventListener('pointermove',e=>{if(!d)return;p.scrollLeft=d.l-(e.clientX-d.x);p.scrollTop=d.t-(e.clientY-d.y)});
+ const up=()=>{d=null;p.classList.remove('drag')};p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up)})();
+
 // ---- routing
-const views=['tree','timeline','places','story','sources'];
+const views=['tree','branches','timeline','places','story','sources'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'tree';
  document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+ if(v==='branches')requestAnimationFrame(drawBranches);
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 addEventListener('hashchange',route);
 drawFan();showCard(sel);drawTL();drawMaps();route();
